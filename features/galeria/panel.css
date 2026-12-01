@@ -97,6 +97,30 @@
   border-color: var(--accent);
   color: var(--accent-ink);
 }
+[data-feature="galeria"] .galeria-reaccion:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+[data-feature="galeria"] .galeria-reaccion:disabled:hover {
+  border-color: var(--line);
+}
+
+/* Proyecto propio y creador */
+[data-feature="galeria"] .galeria-card-mia {
+  border-left: 3px solid var(--accent);
+}
+[data-feature="galeria"] .galeria-tuyo {
+  margin: 0;
+}
+[data-feature="galeria"] .galeria-propio {
+  margin: 0;
+  font-size: .85rem;
+}
+[data-feature="galeria"] .galeria-creador {
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 600;
+}
 [data-feature="galeria"] .galeria-contador {
   font-family: var(--mono);
   font-size: .78rem;

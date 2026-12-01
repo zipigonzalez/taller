@@ -62,10 +62,14 @@ export async function mount({ root, api, h, me, feature }) {
     // --- Reacciones
     const filaReacciones = h("div", { class: "galeria-reacciones" });
     function pintarReacciones() {
+      // En el proyecto propio se ven los contadores, pero no se puede votar
+      // (solo quitar una reacción que hubiera quedado de antes).
       filaReacciones.replaceChildren(...REACCIONES.map(({ tipo, label }) => h("button", {
         type: "button",
         class: "galeria-reaccion",
         "aria-pressed": String(mias.has(tipo)),
+        disabled: p.es_mio && !mias.has(tipo),
+        title: p.es_mio ? "No podés votar tu propio proyecto" : false,
         onclick: async (e) => {
           const btn = e.currentTarget;
           btn.disabled = true;
@@ -98,6 +102,7 @@ export async function mount({ root, api, h, me, feature }) {
           h("div", { class: "row between" },
             h("div", {},
               h("strong", {}, c.autor),
+              c.es_creador ? h("span", { class: "galeria-creador" }, " (creador de la app)") : [],
               h("span", { class: "muted galeria-fecha" }, fecha(c.created_at))),
             puedeBorrar
               ? h("button", {
@@ -139,7 +144,8 @@ export async function mount({ root, api, h, me, feature }) {
     pintarReacciones();
     pintarComentarios();
 
-    const el = h("article", { class: "card galeria-card" },
+    const el = h("article", { class: p.es_mio ? "card galeria-card galeria-card-mia" : "card galeria-card" },
+      p.es_mio ? h("p", { class: "kicker galeria-tuyo" }, "Tu proyecto") : [],
       h("h2", {}, p.titulo),
       h("p", { class: "galeria-meta" },
         h("span", {}, `@${p.id}`),
@@ -150,6 +156,7 @@ export async function mount({ root, api, h, me, feature }) {
         h("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", class: "galeria-abrir" }, "Abrir ↗")),
       preview,
       filaReacciones,
+      p.es_mio ? h("p", { class: "muted galeria-propio" }, "Es tu proyecto: no podés votarlo, pero sí responder comentarios.") : [],
       h("details", { class: "galeria-detalle" }, resumen, listaComentarios, formComentario),
       err);
 
